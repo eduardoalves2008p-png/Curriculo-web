@@ -1,0 +1,429 @@
+/* =========================================================
+   TOKENS
+   Paleta "manifesto de expedição": papel kraft + tinta preta
+   + laranja de segurança (etiqueta) + azul industrial (tech)
+   ========================================================= */
+:root {
+  --kraft: #E8DCC8;
+  --kraft-card: #F5EFE2;
+  --ink: #211C16;
+  --orange: #E1571E;
+  --teal: #2C5F6B;
+  --line: #B9AD94;
+
+  --font-display: 'Archivo Black', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--kraft);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* subtle paper texture via layered noise-free gradient */
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(33,28,22,0.05) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+.manifest {
+  max-width: 780px;
+  margin: 48px auto;
+  background: var(--kraft-card);
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 rgba(33,28,22,0.15);
+}
+
+@media (max-width: 640px) {
+  .manifest { margin: 0; border-width: 0 0 2px 0; box-shadow: none; }
+}
+
+/* =========================================================
+   CABEÇALHO / ETIQUETA
+   ========================================================= */
+.label {
+  padding: 28px 32px 24px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.label-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.stamp {
+  color: var(--orange);
+  border: 1.5px solid var(--orange);
+  padding: 3px 8px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.tracking {
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.label-main {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.barcode {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 28px;
+  margin-bottom: 18px;
+}
+
+.barcode span {
+  display: block;
+  width: 3px;
+  background: var(--ink);
+  height: 100%;
+}
+.barcode span:nth-child(3n) { width: 5px; }
+.barcode span:nth-child(4n) { height: 60%; }
+.barcode span:nth-child(7n) { height: 80%; }
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 7vw, 56px);
+  line-height: 0.95;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--teal);
+  font-weight: 600;
+  margin: 0;
+}
+
+.label-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  border-top: 1.5px dashed var(--line);
+  padding-top: 18px;
+}
+
+@media (max-width: 480px) {
+  .label-grid { grid-template-columns: 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+.field-value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* =========================================================
+   PERFURAÇÃO ENTRE SEÇÕES (linha de corte do manifesto)
+   ========================================================= */
+.perforation {
+  height: 0;
+  border-top: 2px dashed var(--line);
+  position: relative;
+}
+.perforation::before,
+.perforation::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--kraft);
+  border: 2px solid var(--ink);
+}
+.perforation::before { left: -8px; }
+.perforation::after { right: -8px; }
+
+/* =========================================================
+   SEÇÕES
+   ========================================================= */
+.section {
+  padding: 32px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--kraft-card);
+  background: var(--ink);
+  padding: 3px 8px;
+}
+
+.lead {
+  font-size: 15px;
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* ---- formação ---- */
+.cargo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cargo-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.cargo-check {
+  font-family: var(--font-mono);
+  color: var(--teal);
+  font-weight: 700;
+  border: 1.5px solid var(--teal);
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.cargo-name {
+  font-weight: 700;
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+
+.cargo-desc {
+  margin: 0;
+  font-size: 13.5px;
+  opacity: 0.75;
+}
+
+/* ---- experiência ---- */
+.job {
+  border-left: 3px solid var(--orange);
+  padding-left: 18px;
+}
+
+.job-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.job-role {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0;
+}
+
+.job-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--orange);
+  color: var(--kraft-card);
+  padding: 2px 8px;
+  letter-spacing: 0.05em;
+}
+
+.job-company {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+
+.job-desc {
+  margin: 0;
+  font-size: 14px;
+  max-width: 58ch;
+  opacity: 0.85;
+}
+
+/* ---- habilidades ---- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 640px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+.skill-group-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  font-weight: 700;
+  margin: 0 0 10px;
+  border-bottom: 1.5px solid var(--line);
+  padding-bottom: 6px;
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.skill-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.skill-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+}
+
+/* ---- projetos ---- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .projects-grid { grid-template-columns: 1fr; }
+}
+
+.project-card {
+  display: block;
+  text-decoration: none;
+  border: 1.5px solid var(--ink);
+  padding: 18px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.project-name {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 8px 0 6px;
+}
+
+.project-desc {
+  font-size: 13px;
+  opacity: 0.75;
+  margin: 0 0 14px;
+}
+
+.project-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.footer {
+  padding: 28px 32px 36px;
+  border-top: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stamp-box {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--teal);
+  border: 3px solid var(--teal);
+  padding: 8px 14px;
+  transform: rotate(-4deg);
+  flex: none;
+}
+
+.footer-text {
+  font-size: 13.5px;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* acessibilidade: foco visível */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
